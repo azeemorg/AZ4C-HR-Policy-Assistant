@@ -92,12 +92,12 @@ def test_supported_model_number_is_accepted(monkeypatch):
         qa,
         "chat",
         lambda *args, **kwargs: json.dumps({
-            "answer": "Employees receive 24 earned leave days each year.",
+            "answer": "Employees receive 15 earned leave days each year.",
             "section": "4.2 Earned leave",
         }),
     )
     result = qa.answer("How many earned leave days do I get?")
-    assert result["answer"] == "Employees receive 24 earned leave days each year."
+    assert result["answer"] == "Employees receive 15 earned leave days each year."
     assert result["section"] == "4.2 Earned leave"
 
 
@@ -108,7 +108,7 @@ def test_handbook_defined_travel_uplift_number_is_accepted(monkeypatch):
         qa,
         "chat",
         lambda *args, **kwargs: json.dumps({
-            "answer": "For G2 travel to Bengaluru, the daily allowance is ₹900 and the hotel limit is ₹4,600 per night.",
+            "answer": "For G2 travel to Bengaluru, the daily allowance is ₹800 and the hotel limit is ₹5,000 per night.",
             "section": "6.2 Travel allowances",
         }),
     )
